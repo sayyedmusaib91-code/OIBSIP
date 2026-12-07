@@ -3,247 +3,597 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SliceCraft | Secure Admin Portal</title>
+    <title>SliceCraft — Operations Console</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { 
-            display: flex; 
-            justify-content: center;
-            align-items: center;
-            height: 100vh; 
-            background-color: #1e272e; 
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-subtle: #fafafa;
+            --bg-dark: #09090b;
+            --text-main: #09090b;
+            --text-muted: #52525b;
+            --text-light: #a1a1aa;
+            --border-color: #e4e4e7;
+            --border-focus: #09090b;
+            --accent: #dc2626;
+            --accent-hover: #b91c1c;
+            --error-bg: #fef2f2;
+            --error-border: #fecaca;
+            --error-text: #991b1b;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-text: #166534;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Left Brand & Operations Panel */
+        .brand-panel {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            padding: 48px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            border-right: 1px solid #27272a;
             overflow: hidden;
         }
 
-        /* Fullscreen Laptop Mockup Background Wrapper */
-        .laptop-bg-container {
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        .brand-header {
             position: relative;
-            width: 100vw;
-            height: 100vh;
-            background: url('62350.png') no-repeat center center;
-            background-size: 100% 100%;
+            z-index: 1;
             display: flex;
-            justify-content: center;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            background-color: var(--accent);
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 3px 8px;
+            border: 1px solid #27272a;
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .brand-hero {
+            position: relative;
+            z-index: 1;
+            max-width: 440px;
+        }
+
+        .brand-hero h1 {
+            font-size: 2.25rem;
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+
+        .brand-hero p {
+            color: #a1a1aa;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid #27272a;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #71717a;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #d4d4d8;
+        }
+
+        .status-dot {
+            width: 7px;
+            height: 7px;
+            background-color: #22c55e;
+        }
+
+        /* Right Auth Workspace */
+        .auth-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 36px 56px;
+            background-color: var(--bg-primary);
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 6px 10px;
+            border: 1px solid transparent;
+            transition: all 0.15s ease;
+        }
+
+        .back-link:hover {
+            color: var(--text-main);
+            border-color: var(--border-color);
+            background-color: var(--bg-subtle);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .auth-header {
+            margin-bottom: 28px;
+        }
+
+        .auth-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .auth-header p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+        }
+
+        .msg-box {
+            display: none;
+            padding: 11px 14px;
+            font-size: 0.825rem;
+            line-height: 1.45;
+            margin-bottom: 20px;
+            border: 1px solid transparent;
+        }
+
+        .msg-error {
+            background-color: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        .msg-success {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        input {
+            width: 100%;
+            height: 42px;
+            padding: 0 12px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 0;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        input::placeholder {
+            color: #a1a1aa;
+        }
+
+        input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 1px var(--border-focus);
+        }
+
+        .toggle-pw {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 4px;
+            text-transform: uppercase;
+        }
+
+        .toggle-pw:hover {
+            color: var(--text-main);
+        }
+
+        .btn-submit {
+            width: 100%;
+            height: 44px;
+            margin-top: 6px;
+            background-color: var(--text-main);
+            color: #ffffff;
+            border: 1px solid var(--text-main);
+            border-radius: 0;
+            font-family: inherit;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            cursor: pointer;
+            transition: background-color 0.15s ease, border-color 0.15s ease;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .auth-switch {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.825rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
             align-items: center;
         }
 
-        /* Transparent Admin Popup placed exactly over the laptop's right white screen */
-        .form-overlay-box {
-            position: absolute;
-            width: 38%; 
-            height: 72%;
-            right: 9.5%;
-            top: 13.5%;
-            background: transparent;
-            padding: 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-
-        .form-box { width: 100%; max-width: 360px; margin: 0 auto; background: rgba(255, 255, 255, 0.95); padding: 25px 30px; border-radius: 8px; box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); }
-        .form-box h2 { font-size: 1.6rem; color: #2f3542; margin-bottom: 4px; font-weight: 700; text-align: center; }
-        .form-box p.subtitle { color: #57606f; margin-bottom: 20px; font-size: 0.8rem; text-align: center; }
-
-        .form-group { margin-bottom: 14px; }
-        label { display: block; font-weight: 600; margin-bottom: 4px; color: #2f3542; font-size: 0.8rem; }
-        
-        input {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ced6e0;
-            border-radius: 6px;
-            font-size: 0.9rem;
-            outline: none;
-            background: #ffffff;
-            transition: 0.2s;
-        }
-
-        input:focus { border-color: #ff4757; box-shadow: 0 0 0 3px rgba(255,71,87,0.2); }
-
-        .btn-submit {
-            background: #ff4757;
-            color: #ffffff;
+        .switch-btn {
+            background: none;
             border: none;
-            padding: 11px;
-            width: 100%;
-            border-radius: 6px;
-            font-size: 0.95rem;
-            font-weight: bold;
+            font-family: inherit;
+            font-size: 0.825rem;
+            font-weight: 600;
+            color: var(--text-main);
+            text-decoration: underline;
+            text-underline-offset: 3px;
             cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 4px 10px rgba(255,71,87,0.3);
-            margin-top: 5px;
         }
 
-        .btn-submit:hover { background: #ff3838; }
-
-        .toggle-link, .back-link {
-            text-align: center;
-            margin-top: 15px;
-            font-size: 0.8rem;
+        .switch-btn:hover {
+            color: var(--accent);
         }
-        .toggle-link span { color: #ff4757; font-weight: bold; cursor: pointer; text-decoration: underline; }
-        .back-link a { color: #57606f; text-decoration: none; font-weight: bold; }
-        .back-link a:hover { color: #ff4757; text-decoration: underline; }
 
-        .msg-box {
-            font-size: 0.8rem;
+        .auth-footer {
+            font-size: 0.75rem;
+            color: var(--text-light);
             text-align: center;
-            margin-bottom: 10px;
-            padding: 6px;
-            border-radius: 4px;
+        }
+
+        .hidden {
             display: none;
         }
-        .msg-error { background: #ffeaa7; color: #d63031; }
-        .msg-success { background: #d4edda; color: #155724; }
+
+        @media (max-width: 900px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+            .brand-panel {
+                display: none;
+            }
+            .auth-panel {
+                padding: 28px 24px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="laptop-bg-container">
-        <div class="form-overlay-box">
-            <div class="form-box">
-                
-                <!-- Admin Login View -->
-                <div id="adminLoginView">
-                    <h2>🔒 Admin Portal</h2>
-                    <p class="subtitle">Secure management dashboard login</p>
-                    <div id="loginMsg" class="msg-box"></div>
-                    
-                    <form id="adminLoginForm">
-                        <div class="form-group">
-                            <label>Admin Email:</label>
-                            <input type="email" id="adminEmail" placeholder="admin@slicecraft.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Password:</label>
-                            <input type="password" id="adminPassword" placeholder="••••••••" required>
-                        </div>
-                        <button type="submit" class="btn-submit">Login to Dashboard →</button>
-                    </form>
-
-                    <div class="toggle-link">
-                        Need an admin account? <span onclick="toggleAdminAuth()">Sign Up</span>
-                    </div>
-                    <div class="back-link">
-                        <a href="/">← Back to User Login</a>
-                    </div>
-                </div>
-
-                <!-- Admin Register View -->
-                <div id="adminRegisterView" style="display: none;">
-                    <h2>📝 Admin Signup</h2>
-                    <p class="subtitle">Register a new admin account</p>
-                    <div id="registerMsg" class="msg-box"></div>
-                    
-                    <form id="adminRegisterForm">
-                        <div class="form-group">
-                            <label>Full Name:</label>
-                            <input type="text" id="regAdminName" placeholder="Admin Name" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Admin Email:</label>
-                            <input type="email" id="regAdminEmail" placeholder="admin@slicecraft.com" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Password:</label>
-                            <input type="password" id="regAdminPassword" placeholder="••••••••" required>
-                        </div>
-                        <button type="submit" class="btn-submit">Register Admin →</button>
-                    </form>
-
-                    <div class="toggle-link">
-                        Already have an admin account? <span onclick="toggleAdminAuth()">Log In</span>
-                    </div>
-                    <div class="back-link">
-                        <a href="/">← Back to User Login</a>
-                    </div>
-                </div>
-
+    <aside class="brand-panel">
+        <div class="brand-header">
+            <div class="brand-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
             </div>
+            <span class="brand-name">SliceCraft</span>
+            <span class="brand-tag">Admin Console</span>
         </div>
-    </div>
+
+        <div class="brand-hero">
+            <h1>Kitchen operations, stock control, and live order dispatch.</h1>
+            <p>Restricted administrative workspace for managing menu inventory, tracking incoming customer orders, and monitoring low-stock thresholds.</p>
+        </div>
+
+        <div class="brand-footer">
+            <div class="status-indicator">
+                <span class="status-dot"></span>
+                <span>API Gateway Operational</span>
+            </div>
+            <span>v2.4.0</span>
+        </div>
+    </aside>
+
+    <main class="auth-panel">
+        <div class="top-nav">
+            <a href="/" class="back-link">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Storefront Login
+            </a>
+        </div>
+
+        <div class="auth-container">
+            <!-- Admin Login View -->
+            <section id="adminLoginView">
+                <div class="auth-header">
+                    <h2>Sign in to console</h2>
+                    <p>Enter your administrator credentials to continue.</p>
+                </div>
+
+                <div id="loginMsg" class="msg-box" role="alert"></div>
+
+                <form id="adminLoginForm" novalidate>
+                    <div class="form-group">
+                        <label for="adminEmail">Work Email</label>
+                        <input type="email" id="adminEmail" name="email" placeholder="ops@slicecraft.in" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="adminPassword">Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="adminPassword" name="password" placeholder="Enter password" autocomplete="current-password" required>
+                            <button type="button" class="toggle-pw" data-target="adminPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="btn-submit">Authenticate</button>
+                </form>
+
+                <div class="auth-switch">
+                    <span>New operations staff?</span>
+                    <button type="button" id="showRegisterBtn" class="switch-btn">Provision admin access</button>
+                </div>
+            </section>
+
+            <!-- Admin Register View -->
+            <section id="adminRegisterView" class="hidden">
+                <div class="auth-header">
+                    <h2>Provision admin access</h2>
+                    <p>Create an operator profile for dashboard management.</p>
+                </div>
+
+                <div id="registerMsg" class="msg-box" role="alert"></div>
+
+                <form id="adminRegisterForm" novalidate>
+                    <div class="form-group">
+                        <label for="regAdminName">Full Name</label>
+                        <input type="text" id="regAdminName" name="name" placeholder="Musaib Sayyed" autocomplete="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regAdminEmail">Work Email</label>
+                        <input type="email" id="regAdminEmail" name="email" placeholder="ops@slicecraft.in" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regAdminPassword">Password</label>
+                        <div class="input-wrapper">
+                            <input type="password" id="regAdminPassword" name="password" placeholder="Minimum 8 characters" autocomplete="new-password" required>
+                            <button type="button" class="toggle-pw" data-target="regAdminPassword">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="registerSubmitBtn" class="btn-submit">Create Operator Account</button>
+                </form>
+
+                <div class="auth-switch">
+                    <span>Already provisioned?</span>
+                    <button type="button" id="showLoginBtn" class="switch-btn">Return to sign in</button>
+                </div>
+            </section>
+        </div>
+
+        <footer class="auth-footer">
+            Authorized personnel only. Session activity is logged.
+        </footer>
+    </main>
 
     <script>
-        // Smart API URL determination for Localhost & Production (Render)
-        const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-            ? 'http://localhost:5000/api' 
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+            ? 'http://localhost:5000/api'
             : '/api';
 
-        function showMsg(elementId, text, isError = true) {
-            const el = document.getElementById(elementId);
+        const loginView = document.getElementById('adminLoginView');
+        const registerView = document.getElementById('adminRegisterView');
+        const loginMsg = document.getElementById('loginMsg');
+        const registerMsg = document.getElementById('registerMsg');
+
+        function setFeedback(el, text, isError = true) {
             el.textContent = text;
             el.className = `msg-box ${isError ? 'msg-error' : 'msg-success'}`;
             el.style.display = 'block';
         }
 
-        function toggleAdminAuth() {
-            const loginView = document.getElementById('adminLoginView');
-            const registerView = document.getElementById('adminRegisterView');
-            document.getElementById('loginMsg').style.display = 'none';
-            document.getElementById('registerMsg').style.display = 'none';
-            if (loginView.style.display === 'none') {
-                loginView.style.display = 'block';
-                registerView.style.display = 'none';
-            } else {
-                loginView.style.display = 'none';
-                registerView.style.display = 'block';
-            }
+        function clearFeedback() {
+            loginMsg.style.display = 'none';
+            registerMsg.style.display = 'none';
         }
 
-        // Admin Register Handler
+        document.getElementById('showRegisterBtn').addEventListener('click', () => {
+            clearFeedback();
+            loginView.classList.add('hidden');
+            registerView.classList.remove('hidden');
+        });
+
+        document.getElementById('showLoginBtn').addEventListener('click', () => {
+            clearFeedback();
+            registerView.classList.add('hidden');
+            loginView.classList.remove('hidden');
+        });
+
+        document.querySelectorAll('.toggle-pw').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const input = document.getElementById(btn.dataset.target);
+                const isHidden = input.type === 'password';
+                input.type = isHidden ? 'text' : 'password';
+                btn.textContent = isHidden ? 'Hide' : 'Show';
+            });
+        });
+
         document.getElementById('adminRegisterForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            clearFeedback();
+
+            const submitBtn = document.getElementById('registerSubmitBtn');
+            const name = document.getElementById('regAdminName').value.trim();
+            const email = document.getElementById('regAdminEmail').value.trim();
+            const password = document.getElementById('regAdminPassword').value;
+
+            if (!name || !email || !password) {
+                setFeedback(registerMsg, 'All fields are required.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Provisioning...';
+
             try {
                 const res = await fetch(`${API_URL}/auth/register`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        name: document.getElementById('regAdminName').value,
-                        email: document.getElementById('regAdminEmail').value,
-                        password: document.getElementById('regAdminPassword').value,
-                        role: 'admin'
-                    })
+                    body: JSON.stringify({ name, email, password, role: 'admin' })
                 });
                 const data = await res.json();
+
                 if (res.ok) {
-                    showMsg('registerMsg', 'Registration successful! Please login.', false);
-                    setTimeout(() => toggleAdminAuth(), 1200);
+                    setFeedback(registerMsg, 'Account provisioned. Redirecting to sign in...', false);
+                    e.target.reset();
+                    setTimeout(() => {
+                        clearFeedback();
+                        registerView.classList.add('hidden');
+                        loginView.classList.remove('hidden');
+                        document.getElementById('adminEmail').value = email;
+                    }, 1000);
                 } else {
-                    showMsg('registerMsg', data.error || 'Admin registration failed');
+                    setFeedback(registerMsg, data.error || 'Unable to register administrator.');
                 }
             } catch (err) {
-                showMsg('registerMsg', 'Network error. Please try again.');
+                setFeedback(registerMsg, 'Connection failed. Verify server availability.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Create Operator Account';
             }
         });
 
-        // Admin Login Handler
         document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            clearFeedback();
+
+            const submitBtn = document.getElementById('loginSubmitBtn');
+            const email = document.getElementById('adminEmail').value.trim();
+            const password = document.getElementById('adminPassword').value;
+
+            if (!email || !password) {
+                setFeedback(loginMsg, 'Enter both work email and password.');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Verifying...';
+
             try {
                 const res = await fetch(`${API_URL}/auth/admin-login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        email: document.getElementById('adminEmail').value,
-                        password: document.getElementById('adminPassword').value
-                    })
+                    body: JSON.stringify({ email, password })
                 });
-
                 const data = await res.json();
-                
+
                 if (res.ok) {
                     localStorage.setItem('adminToken', data.token);
                     localStorage.setItem('name', data.name);
                     localStorage.setItem('role', data.role || 'admin');
-                    // Silent smooth redirect without popups
                     window.location.replace('/admin');
                 } else {
-                    showMsg('loginMsg', data.error || 'Admin login failed');
+                    setFeedback(loginMsg, data.error || 'Invalid credentials.');
                 }
             } catch (err) {
-                showMsg('loginMsg', 'Network error. Please try again.');
+                setFeedback(loginMsg, 'Connection failed. Verify server availability.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Authenticate';
             }
         });
     </script>

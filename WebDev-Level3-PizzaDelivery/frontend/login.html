@@ -3,234 +3,509 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SliceCraft | Welcome Back</title>
+    <title>SliceCraft — Sign In</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { 
-            display: flex; 
-            justify-content: center;
-            align-items: center;
-            height: 100vh; 
-            background-color: #1e272e; 
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #ffffff;
+            --bg-subtle: #fafafa;
+            --bg-dark: #09090b;
+            --text-main: #09090b;
+            --text-muted: #52525b;
+            --text-light: #a1a1aa;
+            --border-color: #e4e4e7;
+            --border-focus: #09090b;
+            --accent: #dc2626;
+            --accent-hover: #b91c1c;
+            --error-bg: #fef2f2;
+            --error-border: #fecaca;
+            --error-text: #991b1b;
+            --success-bg: #f0fdf4;
+            --success-border: #bbf7d0;
+            --success-text: #166534;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1.05fr 1fr;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Left Brand Panel */
+        .brand-panel {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            padding: 48px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            border-right: 1px solid #27272a;
             overflow: hidden;
         }
 
-        /* Fullscreen Laptop Mockup Background Wrapper */
-        .laptop-bg-container {
-            position: relative;
-            width: 100vw;
-            height: 100vh;
-            background: url('62350.png') no-repeat center center;
-            background-size: 100% 100%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+        .brand-panel::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
         }
 
-        /* Transparent Login Popup placed exactly over the laptop's right white screen */
-        .form-overlay-box {
-            position: absolute;
-            width: 38%; 
-            height: 72%;
-            right: 9.5%;
-            top: 13.5%;
-            background: rgba(255, 255, 255, 0.25);
-            backdrop-filter: blur(6px);
-            padding: 30px;
+        .brand-header {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-mark {
+            width: 28px;
+            height: 28px;
+            background-color: var(--accent);
+            display: grid;
+            place-items: center;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .brand-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 3px 8px;
+            border: 1px solid #27272a;
+            color: var(--text-light);
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .brand-hero {
+            position: relative;
+            z-index: 1;
+            max-width: 430px;
+        }
+
+        .brand-hero h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.03em;
+            margin-bottom: 14px;
+        }
+
+        .brand-hero p {
+            color: #a1a1aa;
+            font-size: 0.94rem;
+            line-height: 1.6;
+        }
+
+        .brand-footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid #27272a;
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #71717a;
+        }
+
+        /* Right Auth Panel */
+        .auth-panel {
             display: flex;
             flex-direction: column;
-            justify-content: center;
-            border-radius: 8px;
+            justify-content: space-between;
+            padding: 36px 56px;
+            background-color: var(--bg-primary);
         }
 
-        .form-box { width: 100%; max-width: 360px; margin: 0 auto; }
-        .form-box h2 { font-size: 2rem; color: #2f3542; margin-bottom: 6px; font-weight: 700; text-align: center; }
-        .form-box p.subtitle { color: #57606f; margin-bottom: 20px; font-size: 0.9rem; text-align: center; }
+        .top-nav {
+            display: flex;
+            justify-content: flex-end;
+        }
 
-        .form-group { margin-bottom: 14px; position: relative; }
-        label { display: block; font-weight: 600; margin-bottom: 4px; color: #2f3542; font-size: 0.85rem; }
-        
+        .admin-link {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            text-decoration: none;
+            padding: 5px 10px;
+            border: 1px solid var(--border-color);
+            transition: all 0.15s ease;
+        }
+
+        .admin-link:hover {
+            color: var(--text-main);
+            border-color: var(--text-main);
+            background-color: var(--bg-subtle);
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 380px;
+            margin: 0 auto;
+        }
+
+        .auth-header {
+            margin-bottom: 24px;
+        }
+
+        .auth-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .auth-header p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+        }
+
+        .msg-box {
+            display: none;
+            padding: 10px 13px;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            margin-bottom: 18px;
+            border: 1px solid transparent;
+        }
+
+        .msg-error {
+            background-color: var(--error-bg);
+            border-color: var(--error-border);
+            color: var(--error-text);
+        }
+
+        .msg-success {
+            background-color: var(--success-bg);
+            border-color: var(--success-border);
+            color: var(--success-text);
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
         input {
             width: 100%;
-            padding: 10px 12px;
-            border: 1px solid rgba(205, 214, 224, 0.9);
-            border-radius: 6px;
-            font-size: 0.9rem;
+            height: 42px;
+            padding: 0 12px;
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--text-main);
+            background-color: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 0;
             outline: none;
-            background: rgba(255, 255, 255, 0.9);
-            transition: 0.2s;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
         }
 
-        input:focus { border-color: #ff4757; background: #fff; box-shadow: 0 0 0 3px rgba(255,71,87,0.2); }
+        .password-wrapper input {
+            padding-right: 54px;
+        }
 
-        /* Password Eye Toggle Button Styling */
-        .password-wrapper { position: relative; }
-        .password-wrapper input { padding-right: 40px; }
-        .eye-icon {
+        input::placeholder {
+            color: #a1a1aa;
+        }
+
+        input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 1px var(--border-focus);
+        }
+
+        .toggle-pw {
             position: absolute;
-            right: 12px;
+            right: 10px;
             top: 50%;
             transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            color: var(--text-muted);
             cursor: pointer;
-            font-size: 1.1rem;
-            color: #57606f;
-            user-select: none;
+            padding: 4px;
+            text-transform: uppercase;
+        }
+
+        .toggle-pw:hover {
+            color: var(--text-main);
         }
 
         .form-options {
             display: flex;
             justify-content: flex-end;
-            align-items: center;
-            margin-bottom: 12px;
-            font-size: 0.8rem;
+            margin-bottom: 14px;
         }
-        .form-options span { color: #ff4757; cursor: pointer; font-weight: 600; }
-        .form-options span:hover { text-decoration: underline; }
+
+        .link-btn {
+            background: none;
+            border: none;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .link-btn:hover {
+            color: var(--accent);
+        }
 
         .btn-submit {
-            background: #ff4757;
-            color: #ffffff;
-            border: none;
-            padding: 11px;
             width: 100%;
-            border-radius: 6px;
-            font-size: 0.95rem;
-            font-weight: bold;
+            height: 42px;
+            background-color: var(--text-main);
+            color: #ffffff;
+            border: 1px solid var(--text-main);
+            border-radius: 0;
+            font-family: inherit;
+            font-size: 0.86rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: 0.2s;
-            box-shadow: 0 4px 10px rgba(255,71,87,0.3);
+            transition: background-color 0.15s ease, border-color 0.15s ease;
         }
-        .btn-submit:hover { background: #ff3838; }
 
-        .toggle-link {
-            text-align: center;
-            margin-top: 15px;
-            font-size: 0.85rem;
-            color: #2f3542;
+        .btn-submit:hover:not(:disabled) {
+            background-color: var(--accent);
+            border-color: var(--accent);
         }
-        .toggle-link span { color: #ff4757; font-weight: bold; cursor: pointer; text-decoration: underline; }
 
-        /* Inline Message Banners */
-        .msg-box {
-            font-size: 0.8rem;
-            text-align: center;
-            margin-bottom: 10px;
-            padding: 6px;
-            border-radius: 4px;
-            display: none;
+        .btn-submit:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
         }
-        .msg-error { background: #ffeaa7; color: #d63031; }
-        .msg-success { background: #d4edda; color: #155724; }
+
+        .auth-switch {
+            margin-top: 22px;
+            padding-top: 18px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .auth-footer {
+            font-size: 0.74rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+            .brand-panel {
+                display: none;
+            }
+            .auth-panel {
+                padding: 28px 24px;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div class="laptop-bg-container">
-        <div class="form-overlay-box">
-            <div class="form-box">
-                
-                <!-- Login Form View -->
-                <div id="loginBox">
-                    <h2>Welcome Back!</h2>
-                    <p class="subtitle">Log in to your Pizza account</p>
-                    <div id="loginMsg" class="msg-box"></div>
-                    
-                    <form id="loginForm">
-                        <div class="form-group">
-                            <label>Email or Mobile Number</label>
-                            <input type="text" id="loginEmail" placeholder="Enter your email or phone" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Password</label>
-                            <div class="password-wrapper">
-                                <input type="password" id="loginPassword" placeholder="••••••••" required>
-                                <span class="eye-icon" id="toggleLoginPass" onclick="togglePasswordVisibility('loginPassword', 'toggleLoginPass')">👁️‍🗨️</span>
-                            </div>
-                        </div>
+    <aside class="brand-panel">
+        <div class="brand-header">
+            <div class="brand-mark">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.5">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <span class="brand-name">SliceCraft</span>
+            <span class="brand-tag">Storefront</span>
+        </div>
 
-                        <div class="form-options">
-                            <span onclick="showForgotView()">Forgot Password?</span>
-                        </div>
+        <div class="brand-hero">
+            <h1>Order signature pies or build your own from scratch.</h1>
+            <p>Sign in to browse the menu, customize base, sauce, cheese, and toppings, and track live kitchen and delivery stages.</p>
+        </div>
 
-                        <button type="submit" class="btn-submit">Log In →</button>
-                    </form>
+        <div class="brand-footer">
+            <span>Razorpay Test Gateway</span>
+            <span>v2.4.0</span>
+        </div>
+    </aside>
 
-                    <div class="toggle-link">
-                        Don't have an account? <span onclick="toggleAuth('register')">Sign Up</span>
-                    </div>
+    <main class="auth-panel">
+        <div class="top-nav">
+            <a href="./admin-login.html" id="adminConsoleLink" class="admin-link">Admin Console</a>
+        </div>
+
+        <div class="auth-container">
+            <!-- Login Form View -->
+            <div id="loginBox">
+                <div class="auth-header">
+                    <h2>Sign in</h2>
+                    <p>Access your SliceCraft account to place orders.</p>
                 </div>
 
-                <!-- Register Form View -->
-                <div id="registerBox" style="display: none;">
-                    <h2>Create Account</h2>
-                    <p class="subtitle">Sign up to start ordering custom pizzas</p>
-                    <div id="registerMsg" class="msg-box"></div>
-                    
-                    <form id="registerForm">
-                        <div class="form-group">
-                            <label>Full Name</label>
-                            <input type="text" id="regName" placeholder="Musaib Sayyed" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Email Address</label>
-                            <input type="email" id="regEmail" placeholder="Enter your email" required>
-                        </div>
-                        <div class="form-group">
-                            <label>Password</label>
-                            <div class="password-wrapper">
-                                <input type="password" id="regPassword" placeholder="Create a strong password" required>
-                                <span class="eye-icon" id="toggleRegPass" onclick="togglePasswordVisibility('regPassword', 'toggleRegPass')">👁️‍🗨️</span>
-                            </div>
-                        </div>
+                <div id="loginMsg" class="msg-box" role="alert"></div>
 
-                        <button type="submit" class="btn-submit" style="margin-top: 5px;">Sign Up →</button>
-                    </form>
-
-                    <div class="toggle-link">
-                        Already have an account? <span onclick="toggleAuth('login')">Log In</span>
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="loginEmail">Email or Mobile Number</label>
+                        <input type="text" id="loginEmail" placeholder="name@example.com" autocomplete="username" required>
                     </div>
+
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="loginPassword" placeholder="Enter password" autocomplete="current-password" required>
+                            <button type="button" class="toggle-pw" id="toggleLoginPass" onclick="togglePasswordVisibility('loginPassword', 'toggleLoginPass')">Show</button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <button type="button" class="link-btn" onclick="showForgotView()">Forgot password?</button>
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="btn-submit">Sign In</button>
+                </form>
+
+                <div class="auth-switch">
+                    <span>New to SliceCraft?</span>
+                    <button type="button" class="link-btn" onclick="toggleAuth('register')">Create account</button>
+                </div>
+            </div>
+
+            <!-- Register Form View -->
+            <div id="registerBox" style="display: none;">
+                <div class="auth-header">
+                    <h2>Create account</h2>
+                    <p>Register to order custom pizzas and track deliveries.</p>
                 </div>
 
-                <!-- Forgot Password View -->
-                <div id="forgotBox" style="display: none;">
-                    <h2>Reset Password</h2>
-                    <p class="subtitle">Enter your registered email to reset password</p>
-                    <div id="forgotMsg" class="msg-box"></div>
-                    
-                    <form id="forgotForm">
-                        <div class="form-group">
-                            <label>Email Address</label>
-                            <input type="email" id="forgotEmail" placeholder="Enter your email" required>
-                        </div>
-                        <div class="form-group" id="tokenGroup" style="display: none;">
-                            <label>Reset Token (Auto-filled)</label>
-                            <input type="text" id="resetToken" placeholder="Paste token here">
-                        </div>
-                        <div class="form-group" id="newPassGroup" style="display: none;">
-                            <label>New Password</label>
-                            <div class="password-wrapper">
-                                <input type="password" id="newPassword" placeholder="Enter new password">
-                                <span class="eye-icon" id="toggleNewPass" onclick="togglePasswordVisibility('newPassword', 'toggleNewPass')">👁️‍🗨️</span>
-                            </div>
-                        </div>
+                <div id="registerMsg" class="msg-box" role="alert"></div>
 
-                        <button type="submit" id="forgotBtn" class="btn-submit">Send Reset Token →</button>
-                    </form>
-
-                    <div class="toggle-link">
-                        Remember your password? <span onclick="toggleAuth('login')">Log In</span>
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="regName">Full Name</label>
+                        <input type="text" id="regName" placeholder="Musaib Sayyed" autocomplete="name" required>
                     </div>
+
+                    <div class="form-group">
+                        <label for="regEmail">Email Address</label>
+                        <input type="email" id="regEmail" placeholder="name@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="regPassword" placeholder="Create password" autocomplete="new-password" required>
+                            <button type="button" class="toggle-pw" id="toggleRegPass" onclick="togglePasswordVisibility('regPassword', 'toggleRegPass')">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="registerSubmitBtn" class="btn-submit">Create Account</button>
+                </form>
+
+                <div class="auth-switch">
+                    <span>Already have an account?</span>
+                    <button type="button" class="link-btn" onclick="toggleAuth('login')">Sign in</button>
+                </div>
+            </div>
+
+            <!-- Forgot Password View -->
+            <div id="forgotBox" style="display: none;">
+                <div class="auth-header">
+                    <h2>Reset password</h2>
+                    <p>Enter your registered email to request a reset token.</p>
                 </div>
 
+                <div id="forgotMsg" class="msg-box" role="alert"></div>
+
+                <form id="forgotForm" novalidate>
+                    <div class="form-group">
+                        <label for="forgotEmail">Email Address</label>
+                        <input type="email" id="forgotEmail" placeholder="name@example.com" autocomplete="email" required>
+                    </div>
+
+                    <div class="form-group" id="tokenGroup" style="display: none;">
+                        <label for="resetToken">Reset Token</label>
+                        <input type="text" id="resetToken" class="mono" placeholder="Reset token">
+                    </div>
+
+                    <div class="form-group" id="newPassGroup" style="display: none;">
+                        <label for="newPassword">New Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="newPassword" placeholder="Enter new password" autocomplete="new-password">
+                            <button type="button" class="toggle-pw" id="toggleNewPass" onclick="togglePasswordVisibility('newPassword', 'toggleNewPass')">Show</button>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="forgotBtn" class="btn-submit">Request Reset Token</button>
+                </form>
+
+                <div class="auth-switch">
+                    <span>Remembered credentials?</span>
+                    <button type="button" class="link-btn" onclick="toggleAuth('login')">Back to sign in</button>
+                </div>
             </div>
         </div>
-    </div>
+
+        <footer class="auth-footer">
+            SliceCraft Customer Authentication
+        </footer>
+    </main>
 
     <script>
-        // Smart API URL determination for Localhost & Production (Render)
-        const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' 
-            ? 'http://localhost:5000/api' 
+        const API_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+            ? 'http://localhost:5000/api'
             : '/api';
+
+        const isLiveServer = window.location.port === '5500';
+        const dashboardRoute = isLiveServer ? './index.html' : '/dashboard';
+        if (!isLiveServer) {
+            document.getElementById('adminConsoleLink').href = '/admin-login';
+        }
 
         function showMsg(elementId, text, isError = true) {
             const el = document.getElementById(elementId);
@@ -259,33 +534,34 @@
 
         function showForgotView() {
             toggleAuth('forgot');
+            isTokenGenerated = false;
             document.getElementById('tokenGroup').style.display = 'none';
             document.getElementById('newPassGroup').style.display = 'none';
-            document.getElementById('forgotBtn').innerText = 'Send Reset Token →';
+            document.getElementById('forgotBtn').textContent = 'Request Reset Token';
             document.getElementById('forgotEmail').value = '';
         }
 
-        // Toggle Password Visibility Function
         function togglePasswordVisibility(fieldId, iconId) {
             const passwordField = document.getElementById(fieldId);
             const icon = document.getElementById(iconId);
             if (passwordField.type === 'password') {
                 passwordField.type = 'text';
-                icon.innerText = '👁️';
+                icon.textContent = 'Hide';
             } else {
                 passwordField.type = 'password';
-                icon.innerText = '👁️‍🗨️';
+                icon.textContent = 'Show';
             }
         }
 
         let isTokenGenerated = false;
 
-        // Forgot Password Handler
         document.getElementById('forgotForm').addEventListener('submit', async (e) => {
             e.preventDefault();
-            
+            const btn = document.getElementById('forgotBtn');
+            btn.disabled = true;
+
             if (!isTokenGenerated) {
-                const email = document.getElementById('forgotEmail').value;
+                const email = document.getElementById('forgotEmail').value.trim();
                 try {
                     const res = await fetch(`${API_URL}/auth/forgot-password`, {
                         method: 'POST',
@@ -295,20 +571,21 @@
                     const data = await res.json();
                     if (res.ok) {
                         showMsg('forgotMsg', data.message, false);
-                        document.getElementById('resetToken').value = data.resetToken;
+                        document.getElementById('resetToken').value = data.resetToken || '';
                         document.getElementById('tokenGroup').style.display = 'block';
                         document.getElementById('newPassGroup').style.display = 'block';
-                        document.getElementById('forgotBtn').innerText = 'Update Password →';
+                        btn.textContent = 'Update Password';
                         isTokenGenerated = true;
                     } else {
-                        showMsg('forgotMsg', data.error || 'Failed to generate reset token');
+                        showMsg('forgotMsg', data.error || 'Failed to generate reset token.');
                     }
                 } catch (err) {
-                    console.error(err);
-                    showMsg('forgotMsg', 'Server connection error!');
+                    showMsg('forgotMsg', 'Server connection error.');
+                } finally {
+                    btn.disabled = false;
                 }
             } else {
-                const token = document.getElementById('resetToken').value;
+                const token = document.getElementById('resetToken').value.trim();
                 const newPassword = document.getElementById('newPassword').value;
                 try {
                     const res = await fetch(`${API_URL}/auth/reset-password`, {
@@ -322,51 +599,60 @@
                         isTokenGenerated = false;
                         setTimeout(() => toggleAuth('login'), 1500);
                     } else {
-                        showMsg('forgotMsg', data.error || 'Password reset failed');
+                        showMsg('forgotMsg', data.error || 'Password reset failed.');
                     }
                 } catch (err) {
-                    console.error(err);
-                    showMsg('forgotMsg', 'Server connection error!');
+                    showMsg('forgotMsg', 'Server connection error.');
+                } finally {
+                    btn.disabled = false;
                 }
             }
         });
 
-        // Register Handler
         document.getElementById('registerForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const btn = document.getElementById('registerSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Creating...';
+
             try {
                 const res = await fetch(`${API_URL}/auth/register`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        name: document.getElementById('regName').value,
-                        email: document.getElementById('regEmail').value,
+                        name: document.getElementById('regName').value.trim(),
+                        email: document.getElementById('regEmail').value.trim(),
                         password: document.getElementById('regPassword').value,
                         role: 'user'
                     })
                 });
                 const data = await res.json();
                 if (res.ok) {
-                    showMsg('registerMsg', 'Registration successful! Please login.', false);
+                    showMsg('registerMsg', 'Account created. Redirecting to sign in...', false);
                     setTimeout(() => toggleAuth('login'), 1200);
                 } else {
-                    showMsg('registerMsg', data.error || 'Registration failed');
+                    showMsg('registerMsg', data.error || 'Registration failed.');
                 }
             } catch (err) {
-                console.error(err);
-                showMsg('registerMsg', 'Server connection error during registration!');
+                showMsg('registerMsg', 'Server connection error.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Create Account';
             }
         });
 
-        // User Login Handler
         document.getElementById('loginForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+            const btn = document.getElementById('loginSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Signing in...';
+
             try {
                 const res = await fetch(`${API_URL}/auth/login`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify({
-                        email: document.getElementById('loginEmail').value,
+                        email: document.getElementById('loginEmail').value.trim(),
                         password: document.getElementById('loginPassword').value
                     })
                 });
@@ -375,14 +661,15 @@
                     localStorage.setItem('token', data.token);
                     localStorage.setItem('name', data.name);
                     localStorage.setItem('role', data.role);
-                    // Silent smooth redirect without popups
-                    window.location.replace('/dashboard');
+                    window.location.replace(dashboardRoute);
                 } else {
-                    showMsg('loginMsg', data.error || 'Login failed');
+                    showMsg('loginMsg', data.error || 'Invalid credentials.');
                 }
             } catch (err) {
-                console.error(err);
-                showMsg('loginMsg', 'Server connection error during login!');
+                showMsg('loginMsg', 'Server connection error.');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Sign In';
             }
         });
     </script>
