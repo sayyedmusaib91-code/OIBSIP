@@ -1,41 +1,42 @@
-# 🍕 SliceCraft | Full-Stack Pizza Delivery Web Application
+#  SliceCraft | Full-Stack Pizza Delivery Web Application
 
 SliceCraft is a feature-rich and modern full-stack pizza delivery web application. Through this platform, users can browse pizzas, build custom pizzas with various bases, sauces, cheeses, and vegetables, make secure online payments via Razorpay, and track their order status in real-time. It also includes a powerful Admin Management Portal.
 
 ---
 
-## 🚀 Live Demo Links
+##  Live Demo Links
 - **User Login / Home Page:** [SliceCraft User Login](https://slicecraft-backend-9tgt.onrender.com/)
 - **Admin Portal Login:** [SliceCraft Admin Login](https://slicecraft-backend-9tgt.onrender.com/admin-login)
 
 ---
 
-## 📸 Project Screenshots
+##  Project Screenshots
 
 ### 1. User Login & Authentication
 > *Secure user login and registration portal with clean UI.*
-> <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/65a0e73d-663a-4680-a9af-5bd21e7c26d6" />
+<img width="1914" height="1074" alt="image" src="https://github.com/user-attachments/assets/d41914de-712e-465d-91dd-a131f13e44fa" />
 
 
 ### 2. User Dashboard & Custom Pizza Builder
 > *Interactive home catalog and 4-step custom pizza builder wizard.*
-> ![User Dashboard]<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/9f4f749b-0d45-4828-86b4-1189bfb02b0b" />
+<img width="1914" height="1074" alt="image" src="https://github.com/user-attachments/assets/cbf38b41-f584-4f75-8d89-10eac9497d14" />
 
 
 ### 3. My Orders & Live Tracking
 > *Real-time order status tracking progression from kitchen to delivery.*
-> ![Order Tracking]<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/eb835fe6-ea62-4dfa-b449-53a73e9fffb1" />
+<img width="1914" height="1074" alt="image" src="https://github.com/user-attachments/assets/c571d39b-b482-4861-a87c-22dbbd7faff3" />
 
 
 ### 4. Admin Management Portal
 > *Admin dashboard to manage analytics, pizza pricing, stock, and customer orders.*
-> ![Admin Panel]<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/710d7395-f3b6-4431-ba90-1f0e440432f0" />
+> ![Admin Panel]<img width="1914" height="1074" alt="image" src="https://github.com/user-attachments/assets/91f5c65b-3a1c-47d0-99cd-92a6fd5943cb" />
+
 
 
 
 ---
 
-## 🛠️ Tech Stack
+##  Tech Stack
 - **Frontend:** HTML5, CSS3, Vanilla JavaScript, Responsive UI Design
 - **Backend:** Node.js, Express.js
 - **Database:** MongoDB Atlas (Mongoose ODM)
@@ -46,7 +47,7 @@ SliceCraft is a feature-rich and modern full-stack pizza delivery web applicatio
 
 ---
 
-## ✨ Key Features
+##  Key Features
 1. **Multi-Page Single-Link Architecture:** All frontend pages (`login.html`, `index.html`, `admin.html`, `admin-login.html`) are seamlessly served via the Express backend on a single Render URL.
 2. **Silent Auth Guards:** Unauthorized users are silently redirected directly to their respective login pages without any popup alerts.
 3. **Custom Pizza Builder:** Users can select their preferred base, sauce, cheese, and veggies while calculating the live price in real-time.
